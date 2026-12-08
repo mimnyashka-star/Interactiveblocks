@@ -72,3 +72,57 @@ main {
     transition: none;
   }
 }
+
+.coin-shower {
+  position: absolute;
+  inset: -78px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.coin-shower > span {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  display: grid;
+  width: var(--size);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px double #76511e;
+  border-radius: 50%;
+  background: #e9bc61;
+  color: #50310e;
+  font-size: calc(var(--size) * 0.32);
+  font-weight: 900;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banknote__toggle:checked ~ .coin-shower > span {
+    animation: coin-fall 1.6s cubic-bezier(0.52, 0.08, 0.82, 0.54) var(--delay) both;
+  }
+}
+
+@keyframes coin-fall {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -25px) rotate(-35deg) rotateY(0deg);
+  }
+
+  15%, 80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift)), 335px) rotate(120deg) rotateY(540deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banknote__toggle:checked ~ .coin-shower > span {
+    top: 30px;
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
