@@ -1,0 +1,74 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #ecebeb;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 440px);
+}
+
+.banknote {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 28px;
+  border: 4px double #a91f15;
+  background: #fbecdd;
+  color: #171615;
+  cursor: pointer;
+}
+
+.banknote__toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.banknote:focus-within {
+  outline: 2px solid #a91f15;
+  outline-offset: 5px;
+}
+
+.banknote__brand {
+  color: #a91f15;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.banknote__window {
+  height: 1em;
+  overflow: hidden;
+  font-size: clamp(48px, 12vw, 84px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.banknote__digits {
+  display: grid;
+  transition: transform 380ms ease;
+}
+
+.banknote__toggle:checked ~ .banknote__window .banknote__digits {
+  transform: translateY(-50%);
+}
+
+.banknote__caption {
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banknote__digits {
+    transition: none;
+  }
+}
